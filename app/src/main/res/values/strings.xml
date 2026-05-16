@@ -52,4 +52,7 @@
     <string name="home">Home</string>
     <string name="history">History</string>
     <string name="news">News</string>
+    <string name="info_upload">Upload or take a photo of the skin area for analysis.</string>
+    <string name="choose_from_gallery">Choose from Gallery</string>
+    <string name="term_condition">Results are for informational purposes and do not replace professional medical advice.</string>
 </resources>
