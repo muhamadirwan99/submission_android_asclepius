@@ -55,4 +55,6 @@
     <string name="info_upload">Upload or take a photo of the skin area for analysis.</string>
     <string name="choose_from_gallery">Choose from Gallery</string>
     <string name="term_condition">Results are for informational purposes and do not replace professional medical advice.</string>
+    <string name="scan_history">Scan History</string>
+    <string name="review_your_previous_dermatological_diagnostics">Review your previous dermatological diagnostics.</string>
 </resources>

@@ -1,151 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:id="@+id/appBarLayout"
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/topToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/outline_health_and_safety_24"
+            app:title="Asclepius" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            android:layout_margin="16dp"
+            android:paddingBottom="24dp">
 
-            <com.google.android.material.appbar.MaterialToolbar
-                android:id="@+id/topToolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                app:navigationIcon="@drawable/outline_health_and_safety_24"
-                app:title="Asclepius">
-
-            </com.google.android.material.appbar.MaterialToolbar>
-
-        </com.google.android.material.appbar.AppBarLayout>
-
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:fillViewport="true"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/appBarLayout">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPhoto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:paddingBottom="24dp">
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyApp.Card.TopRounded">
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardPhoto"
+                <ImageView
+                    android:id="@+id/previewImageView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyApp.Card.TopRounded">
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_place_holder" />
+
+                <LinearLayout
+                    android:id="@+id/chooseImageCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <ImageView
-                        android:id="@+id/previewImageView"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginBottom="8dp"
+                        app:srcCompat="@drawable/baseline_image_search_24"
+                        app:tint="?attr/colorOutline" />
+
+                    <TextView
+                        style="@style/TextAppearance.Material3.TitleMedium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        app:srcCompat="@drawable/ic_place_holder" />
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/info_upload"
+                        android:textAlignment="center" />
 
-                    <LinearLayout
-                        android:id="@+id/chooseImageCard"
-                        android:layout_width="match_parent"
-                        android:layout_height="300dp"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/galleryButton"
+                        style="@style/TextAppearance.Material3.TitleSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:backgroundTint="?attr/colorPrimaryContainer"
+                        android:text="@string/choose_from_gallery"
+                        android:textColor="?attr/colorOnPrimaryContainer"
+                        app:icon="@drawable/outline_image_24"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconTint="?attr/colorOnPrimaryContainer" />
 
-                        <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_marginBottom="8dp"
-                            app:srcCompat="@drawable/baseline_image_search_24"
-                            app:tint="?attr/colorOutline" />
-
-                        <TextView
-                            style="@style/TextAppearance.Material3.TitleMedium"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="8dp"
-                            android:text="@string/info_upload"
-                            android:textAlignment="center" />
-
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/galleryButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            app:cardBackgroundColor="?attr/colorPrimaryContainer">
-
-                            <TextView
-                                style="@style/TextAppearance.Material3.TitleSmall"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:drawablePadding="12dp"
-                                android:padding="8dp"
-                                android:text="@string/choose_from_gallery"
-                                android:textColor="?attr/colorOnPrimaryContainer"
-                                app:drawableStartCompat="@drawable/outline_image_24"
-                                app:drawableTint="?attr/colorOnPrimaryContainer" />
-
-                        </com.google.android.material.card.MaterialCardView>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardAnalyze"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardAnalyze"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cardPhoto"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyApp.Card.BottomRounded">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/cardPhoto"
-                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyApp.Card.BottomRounded">
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <LinearLayout
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/analyzeButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:text="@string/analyze"
+                        app:icon="@drawable/outline_lab_research_24"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/analyzeButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="16dp"
-                            android:text="@string/analyze"
-                            app:icon="@drawable/outline_lab_research_24"
-                            app:iconGravity="textStart"
-                            app:iconPadding="8dp" />
+                    <TextView
+                        style="@style/TextAppearance.Material3.TitleSmall"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/term_condition"
+                        android:textAlignment="center"
+                        android:textColor="?attr/colorOutline" />
 
-                        <TextView
-                            style="@style/TextAppearance.Material3.TitleSmall"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/term_condition"
-                            android:textAlignment="center"
-                            android:textColor="?attr/colorOutline" />
+                </LinearLayout>
 
-                    </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                </com.google.android.material.card.MaterialCardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-        </androidx.core.widget.NestedScrollView>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

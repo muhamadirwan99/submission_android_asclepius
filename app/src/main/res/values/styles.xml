@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="ShapeAppearanceOverlay.MyApp.Card.TopRounded" parent="">
+    <style name="ShapeAppearanceOverlay.MyApp.Card" parent="">
+    </style>
+
+    <style name="ShapeAppearanceOverlay.MyApp.Card.TopRounded">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">8dp</item>
         <item name="cornerSizeTopRight">8dp</item>
@@ -9,7 +12,7 @@
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
-    <style name="ShapeAppearanceOverlay.MyApp.Card.BottomRounded" parent="">
+    <style name="ShapeAppearanceOverlay.MyApp.Card.BottomRounded">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">0dp</item>
         <item name="cornerSizeTopRight">0dp</item>
