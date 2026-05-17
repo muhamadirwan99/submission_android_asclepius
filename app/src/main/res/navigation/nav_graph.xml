@@ -22,13 +22,10 @@
         tools:layout="@layout/activity_result" />
 
     <fragment
-        android:id="@+id/listNewsFragment"
-        android:name="com.dicoding.asclepius.ui.news.list.ListNewsFragment"
-        android:label="fragment_list_news"
-        tools:layout="@layout/fragment_list_news">
-        <action
-            android:id="@+id/action_listNewsFragment_to_detailNewsActivity"
-            app:destination="@id/detailNewsActivity" />
+        android:id="@+id/newsFragment"
+        android:name="com.dicoding.asclepius.ui.news.NewsFragment"
+        android:label="fragment_news"
+        tools:layout="@layout/fragment_news">
     </fragment>
 
     <fragment
@@ -41,9 +38,5 @@
             app:destination="@id/resultActivity" />
     </fragment>
 
-    <activity
-        android:id="@+id/detailNewsActivity"
-        android:name="com.dicoding.asclepius.ui.news.detail.DetailNewsActivity"
-        android:label="activity_detail_news"
-        tools:layout="@layout/activity_detail_news" />
+
 </navigation>

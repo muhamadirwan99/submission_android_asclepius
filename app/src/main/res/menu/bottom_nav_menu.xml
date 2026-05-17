@@ -9,7 +9,7 @@
         android:icon="@drawable/outline_history_2_24"
         android:title="@string/history" />
     <item
-        android:id="@+id/listNewsFragment"
+        android:id="@+id/newsFragment"
         android:icon="@drawable/outline_news_24"
         android:title="@string/news" />
 </menu>
