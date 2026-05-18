@@ -41,12 +41,12 @@ fun String.formatDateForDisplay(): String {
     if (this.isEmpty()) return ""
 
     return try {
-        // Input string = "2026-02-02 14:30:00"
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
+        // Input string = "2026-05-16T18:22:30Z"
+        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
         val date = inputFormat.parse(this) ?: return this
 
-        // Output string = "Senin, 02 Februari 2026"
-        val outputFormat = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.forLanguageTag("id-ID"))
+        // Output string = "Saturday, 16 May 2026"
+        val outputFormat = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.US)
         outputFormat.format(date)
     } catch (e: Exception) {
         e.printStackTrace()
