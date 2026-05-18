@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.dicoding.asclepius.data.NewsRepository
+import com.dicoding.asclepius.ui.home.HomeViewModel
 import com.dicoding.asclepius.ui.news.NewsViewModel
 
 class ViewModelFactory private constructor(
@@ -16,6 +17,10 @@ class ViewModelFactory private constructor(
         return when {
             modelClass.isAssignableFrom(NewsViewModel::class.java) -> {
                 NewsViewModel(newsRepository) as T
+            }
+
+            modelClass.isAssignableFrom(HomeViewModel::class.java) -> {
+                HomeViewModel() as T
             }
 
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)

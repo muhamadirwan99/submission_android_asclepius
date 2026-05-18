@@ -42,14 +42,15 @@
                 <ImageView
                     android:id="@+id/previewImageView"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="350dp"
+                    android:scaleType="centerCrop"
                     android:visibility="gone"
                     app:srcCompat="@drawable/ic_place_holder" />
 
                 <LinearLayout
                     android:id="@+id/chooseImageCard"
                     android:layout_width="match_parent"
-                    android:layout_height="300dp"
+                    android:layout_height="350dp"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="16dp">
@@ -68,20 +69,6 @@
                         android:layout_marginBottom="8dp"
                         android:text="@string/info_upload"
                         android:textAlignment="center" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/galleryButton"
-                        style="@style/TextAppearance.Material3.TitleSmall"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="16dp"
-                        android:backgroundTint="?attr/colorPrimaryContainer"
-                        android:text="@string/choose_from_gallery"
-                        android:textColor="?attr/colorOnPrimaryContainer"
-                        app:icon="@drawable/outline_image_24"
-                        app:iconGravity="textStart"
-                        app:iconPadding="8dp"
-                        app:iconTint="?attr/colorOnPrimaryContainer" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -102,6 +89,20 @@
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="16dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/galleryButton"
+                        style="@style/TextAppearance.Material3.TitleSmall"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:backgroundTint="?attr/colorPrimaryContainer"
+                        android:text="@string/choose_from_gallery"
+                        android:textColor="?attr/colorOnPrimaryContainer"
+                        app:icon="@drawable/outline_image_24"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconTint="?attr/colorOnPrimaryContainer" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/analyzeButton"
