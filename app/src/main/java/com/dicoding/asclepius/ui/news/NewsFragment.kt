@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.dicoding.asclepius.R
 import com.dicoding.asclepius.databinding.FragmentNewsBinding
 import com.dicoding.asclepius.utils.DisplayUtils
 
