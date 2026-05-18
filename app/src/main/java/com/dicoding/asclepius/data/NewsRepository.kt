@@ -12,7 +12,6 @@ class NewsRepository private constructor(
     private val apiService: ApiService,
     private val newsDao: NewsDao,
 ) {
-
     fun getNews(): LiveData<Result<List<NewsEntity>>> = liveData {
         emit(Result.Loading)
 
