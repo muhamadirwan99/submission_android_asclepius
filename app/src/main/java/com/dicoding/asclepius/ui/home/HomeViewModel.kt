@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dicoding.asclepius.data.HistoryRepository
-import com.dicoding.asclepius.data.NewsRepository
 import com.dicoding.asclepius.data.local.entity.HistoryEntity
 import kotlinx.coroutines.launch
 

@@ -5,13 +5,13 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.dicoding.asclepius.R
 import com.dicoding.asclepius.databinding.ActivityResultBinding
 import com.dicoding.asclepius.ui.ViewModelFactory
 import java.text.NumberFormat
-import androidx.core.net.toUri
 
 class ResultActivity : AppCompatActivity() {
     private lateinit var binding: ActivityResultBinding

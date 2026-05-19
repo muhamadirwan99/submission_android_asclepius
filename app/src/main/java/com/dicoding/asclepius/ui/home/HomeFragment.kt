@@ -4,7 +4,6 @@ package com.dicoding.asclepius.ui.home
 import android.app.Activity
 import android.net.Uri
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.dicoding.asclepius.databinding.FragmentHomeBinding
@@ -23,7 +23,6 @@ import com.dicoding.asclepius.utils.DisplayUtils
 import com.yalantis.ucrop.UCrop
 import org.tensorflow.lite.task.vision.classifier.Classifications
 import java.io.File
-import kotlin.getValue
 
 class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding

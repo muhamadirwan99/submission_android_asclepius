@@ -1,11 +1,11 @@
 package com.dicoding.asclepius.ui.news
 
-import com.dicoding.asclepius.data.Result
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.switchMap
 import com.dicoding.asclepius.data.NewsRepository
+import com.dicoding.asclepius.data.Result
 import com.dicoding.asclepius.data.local.entity.NewsEntity
 
 

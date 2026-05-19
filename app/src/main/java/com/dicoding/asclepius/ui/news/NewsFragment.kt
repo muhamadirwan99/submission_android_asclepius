@@ -1,16 +1,16 @@
 package com.dicoding.asclepius.ui.news
 
-import com.dicoding.asclepius.data.Result
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.dicoding.asclepius.data.Result
 import com.dicoding.asclepius.databinding.FragmentNewsBinding
 import com.dicoding.asclepius.ui.ViewModelFactory
 import com.dicoding.asclepius.utils.DisplayUtils

@@ -1,8 +1,8 @@
 package com.dicoding.asclepius.utils
 
+import retrofit2.HttpException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
-import retrofit2.HttpException
 
 fun Throwable.toUserFriendlyMessage(): String {
     return when (this) {
