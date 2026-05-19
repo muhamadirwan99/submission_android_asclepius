@@ -29,6 +29,10 @@
         <argument
             android:name="resultScore"
             app:argType="float" />
+        <argument
+            android:name="historyId"
+            app:argType="integer"
+            android:defaultValue="-1" />
     </activity>
 
     <fragment

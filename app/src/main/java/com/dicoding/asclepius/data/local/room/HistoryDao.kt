@@ -18,4 +18,7 @@ interface HistoryDao {
 
     @Delete
     suspend fun delete(history: HistoryEntity)
+
+    @Query("DELETE FROM history_table WHERE id = :id")
+    suspend fun deleteById(id: Int)
 }

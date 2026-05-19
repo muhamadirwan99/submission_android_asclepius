@@ -7,13 +7,20 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.dicoding.asclepius.R
+import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.dicoding.asclepius.databinding.FragmentHistoryBinding
+import com.dicoding.asclepius.ui.ViewModelFactory
 import com.dicoding.asclepius.utils.DisplayUtils
-
 
 class HistoryFragment : Fragment() {
     private lateinit var binding: FragmentHistoryBinding
+    private val viewModel: HistoryViewModel by viewModels {
+        ViewModelFactory.getInstance(requireActivity())
+    }
+    private lateinit var historyAdapter: HistoryAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -34,7 +41,32 @@ class HistoryFragment : Fragment() {
 
             insets
         }
+
+        setupRecyclerView()
+        observeHistory()
     }
 
+    private fun setupRecyclerView() {
+        historyAdapter = HistoryAdapter { history ->
+            val action = HistoryFragmentDirections.actionHistoryFragmentToResultActivity(
+                imageUri = history.imagePath,
+                resultLabel = history.label,
+                resultScore = history.score,
+                historyId = history.id
+            )
+            findNavController().navigate(action)
+        }
 
+        binding.rvHistory.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = historyAdapter
+        }
+    }
+
+    private fun observeHistory() {
+        viewModel.getHistory().observe(viewLifecycleOwner) { historyList ->
+            historyAdapter.submitList(historyList)
+            binding.historyNoData.isVisible = historyList.isEmpty()
+        }
+    }
 }

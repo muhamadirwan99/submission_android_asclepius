@@ -19,6 +19,10 @@ class HistoryRepository private constructor(
         historyDao.delete(history)
     }
 
+    suspend fun deleteHistoryById(id: Int) {
+        historyDao.deleteById(id)
+    }
+
     companion object {
         @Volatile
         private var instance: HistoryRepository? = null

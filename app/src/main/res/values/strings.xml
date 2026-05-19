@@ -62,4 +62,7 @@
     <string name="analysis_result">Analysis Result</string>
     <string name="confidence">Confidence</string>
     <string name="_56">56%</string>
+    <string name="no_data_history">No Data History</string>
+    <string name="delete">Delete</string>
+    <string name="delete_history_confirmation">Are you sure you want to delete this history?</string>
 </resources>
