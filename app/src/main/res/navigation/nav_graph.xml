@@ -19,7 +19,17 @@
         android:id="@+id/resultActivity"
         android:name="com.dicoding.asclepius.ui.result.ResultActivity"
         android:label="activity_result"
-        tools:layout="@layout/activity_result" />
+        tools:layout="@layout/activity_result">
+        <argument
+            android:name="imageUri"
+            app:argType="string" />
+        <argument
+            android:name="resultLabel"
+            app:argType="string" />
+        <argument
+            android:name="resultScore"
+            app:argType="float" />
+    </activity>
 
     <fragment
         android:id="@+id/newsFragment"

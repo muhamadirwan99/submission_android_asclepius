@@ -59,4 +59,6 @@
     <string name="review_your_previous_dermatological_diagnostics">Review your previous dermatological diagnostics.</string>
     <string name="retry">Retry</string>
     <string name="failed_to_load_data">Failed to load data</string>
+    <string name="analysis_result">Analysis Result</string>
+    <string name="confidence">Confidence</string>
 </resources>

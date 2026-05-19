@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.dicoding.asclepius.data.HistoryRepository
 import com.dicoding.asclepius.data.NewsRepository
+import com.dicoding.asclepius.ui.history.HistoryViewModel
 import com.dicoding.asclepius.ui.home.HomeViewModel
 import com.dicoding.asclepius.ui.news.NewsViewModel
 
@@ -23,6 +24,10 @@ class ViewModelFactory private constructor(
 
             modelClass.isAssignableFrom(HomeViewModel::class.java) -> {
                 HomeViewModel(historyRepository) as T
+            }
+
+            modelClass.isAssignableFrom(HistoryViewModel::class.java) -> {
+                HistoryViewModel(historyRepository) as T
             }
 
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)

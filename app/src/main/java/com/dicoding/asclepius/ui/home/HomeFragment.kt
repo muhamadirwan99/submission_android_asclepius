@@ -103,7 +103,9 @@ class HomeFragment : Fragment() {
                                 val score = topResult.score
 
                                 viewModel.saveHistory(uri.toString(), label, score)
-                                moveToResult()
+
+                                moveToResult(uri, label, score)
+                                clearData()
                             }
                         }
                     }
@@ -141,9 +143,20 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun moveToResult() {
-        val action = HomeFragmentDirections.actionHomeFragmentToResultActivity()
+    private fun moveToResult(uri: Uri, label: String, score: Float) {
+        val action = HomeFragmentDirections.actionHomeFragmentToResultActivity(
+            imageUri = uri.toString(),
+            resultLabel = label,
+            resultScore = score
+        )
         findNavController().navigate(action)
+    }
+
+    private fun clearData(){
+        binding.chooseImageCard.isVisible = true
+        binding.previewImageView.isVisible = false
+        binding.analyzeButton.isEnabled = false
+        viewModel.currentImageUri = null
     }
 
     private fun showToast(message: String) {
