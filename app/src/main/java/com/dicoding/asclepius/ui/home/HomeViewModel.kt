@@ -1,19 +1,25 @@
 package com.dicoding.asclepius.ui.home
 
-import android.content.Intent
 import android.net.Uri
-import android.widget.Toast
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.dicoding.asclepius.data.HistoryRepository
 import com.dicoding.asclepius.data.NewsRepository
-import com.dicoding.asclepius.ui.result.ResultActivity
+import com.dicoding.asclepius.data.local.entity.HistoryEntity
+import kotlinx.coroutines.launch
 
-
-class HomeViewModel() : ViewModel() {
+class HomeViewModel(private val repository: HistoryRepository) : ViewModel() {
 
     var currentImageUri: Uri? = null
 
-    private fun analyzeImage() {
-        // TODO: Menganalisa gambar yang berhasil ditampilkan.
+    fun saveHistory(imageUri: String, label: String, score: Float) {
+        val history = HistoryEntity(
+            imagePath = imageUri,
+            label = label,
+            score = score
+        )
+        viewModelScope.launch {
+            repository.insertHistory(history)
+        }
     }
-
 }

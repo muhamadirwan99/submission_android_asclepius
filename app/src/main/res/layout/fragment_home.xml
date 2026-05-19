@@ -110,6 +110,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
                         android:text="@string/analyze"
+                        android:enabled="false"
                         app:icon="@drawable/outline_lab_research_24"
                         app:iconGravity="textStart"
                         app:iconPadding="8dp" />

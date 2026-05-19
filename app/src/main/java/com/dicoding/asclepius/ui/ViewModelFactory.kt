@@ -4,12 +4,14 @@ import com.dicoding.asclepius.di.Injection
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.dicoding.asclepius.data.HistoryRepository
 import com.dicoding.asclepius.data.NewsRepository
 import com.dicoding.asclepius.ui.home.HomeViewModel
 import com.dicoding.asclepius.ui.news.NewsViewModel
 
 class ViewModelFactory private constructor(
     private val newsRepository: NewsRepository,
+    private val historyRepository: HistoryRepository,
 ) : ViewModelProvider.NewInstanceFactory() {
 
     @Suppress("UNCHECKED_CAST")
@@ -20,7 +22,7 @@ class ViewModelFactory private constructor(
             }
 
             modelClass.isAssignableFrom(HomeViewModel::class.java) -> {
-                HomeViewModel() as T
+                HomeViewModel(historyRepository) as T
             }
 
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
@@ -34,7 +36,8 @@ class ViewModelFactory private constructor(
 
         fun getInstance(context: Context): ViewModelFactory = instance ?: synchronized(this) {
             instance ?: ViewModelFactory(
-                Injection.provideRepository(context),
+                Injection.provideNewsRepository(context),
+                Injection.provideHistoryRepository(context),
             )
         }.also { instance = it }
     }

@@ -17,9 +17,11 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.dicoding.asclepius.databinding.FragmentHomeBinding
+import com.dicoding.asclepius.helper.ImageClassifierHelper
 import com.dicoding.asclepius.ui.ViewModelFactory
 import com.dicoding.asclepius.utils.DisplayUtils
 import com.yalantis.ucrop.UCrop
+import org.tensorflow.lite.task.vision.classifier.Classifications
 import java.io.File
 import kotlin.getValue
 
@@ -28,6 +30,8 @@ class HomeFragment : Fragment() {
     private val viewModel: HomeViewModel by viewModels {
         ViewModelFactory.getInstance(requireActivity())
     }
+    private lateinit var imageClassifierHelper: ImageClassifierHelper
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -51,6 +55,10 @@ class HomeFragment : Fragment() {
 
         binding.galleryButton.setOnClickListener {
             startGallery()
+        }
+
+        binding.analyzeButton.setOnClickListener {
+            analyzeImage()
         }
     }
 
@@ -77,6 +85,37 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private fun analyzeImage() {
+        val uri = viewModel.currentImageUri
+        if (uri != null) {
+            imageClassifierHelper = ImageClassifierHelper(
+                context = requireContext(),
+                classifierListener = object : ImageClassifierHelper.ClassifierListener {
+                    override fun onError(error: String) {
+                        showToast(error)
+                    }
+
+                    override fun onResults(results: List<Classifications>?, inferenceTime: Long) {
+                        results?.let {
+                            if (it.isNotEmpty() && it[0].categories.isNotEmpty()) {
+                                val topResult = it[0].categories[0]
+                                val label = topResult.label
+                                val score = topResult.score
+
+                                viewModel.saveHistory(uri.toString(), label, score)
+                                moveToResult()
+                            }
+                        }
+                    }
+
+                }
+            )
+            imageClassifierHelper.classifyStaticImage(uri)
+        } else {
+            showToast("Please select an image first")
+        }
+    }
+
     private fun startGallery() {
         launcherGallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
@@ -98,6 +137,7 @@ class HomeFragment : Fragment() {
             binding.previewImageView.setImageURI(it)
             binding.chooseImageCard.isVisible = false
             binding.previewImageView.isVisible = true
+            binding.analyzeButton.isEnabled = true
         }
     }
 
