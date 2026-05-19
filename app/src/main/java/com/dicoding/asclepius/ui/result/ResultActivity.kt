@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.dicoding.asclepius.databinding.ActivityResultBinding
 import java.text.NumberFormat
+import androidx.core.net.toUri
 
 class ResultActivity : AppCompatActivity() {
     private lateinit var binding: ActivityResultBinding
@@ -29,10 +30,15 @@ class ResultActivity : AppCompatActivity() {
         val resultScore = intent.getFloatExtra(EXTRA_RESULT_SCORE, 0f)
 
         if (imageUri != null) {
-            binding.resultImage.setImageURI(Uri.parse(imageUri))
+            binding.resultImage.setImageURI(imageUri.toUri())
         }
+
         binding.resultText.text = resultLabel
         binding.resultScore.text = NumberFormat.getPercentInstance().format(resultScore)
+        binding.topToolbar.setNavigationOnClickListener {
+            finish()
+        }
+
     }
 
     companion object {
